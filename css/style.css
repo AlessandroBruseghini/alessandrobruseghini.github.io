@@ -1,0 +1,296 @@
+@font-face {
+  font-family: "B612";
+  src: url("../assets/fonts/b612-400.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "B612";
+  src: url("../assets/fonts/b612-700.woff2") format("woff2");
+  font-weight: 700;
+  font-display: swap;
+}
+
+/* Colours. The --tile-* ones are also read by js/tiling.js */
+:root {
+  color-scheme: light dark;
+  --ground: #f5f8f7;
+  --ink: #12292b;
+  --muted: #4a6164;
+  --link: #0b5f5c;
+  --rule: #93ccc4;
+  --hero: #93ccc4;
+  --tile-line: #6db3aa;
+  --tile-new: #f5b83d;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --ground: #0e1b1d;
+    --ink: #e2ecea;
+    --muted: #9db3b3;
+    --link: #8fd3ca;
+    --rule: #2c6b67;
+    --hero: #17403f;
+    --tile-line: #2c6b67;
+    --tile-new: #f5b83d;
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--ground);
+  color: var(--ink);
+  font-family: "B612", "Segoe UI", system-ui, sans-serif;
+  font-size: 1rem;
+  line-height: 1.65;
+}
+
+h1,
+h2,
+h3,
+p,
+ul,
+ol,
+dl,
+dd {
+  margin: 0;
+  padding: 0;
+}
+
+ul,
+ol {
+  list-style: none;
+}
+
+h1,
+h2,
+h3 {
+  line-height: 1.2;
+  text-wrap: balance;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+a {
+  color: var(--link);
+  text-underline-offset: 0.2em;
+}
+
+a:hover {
+  text-decoration-thickness: 0.15em;
+}
+
+:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 3px;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+.wrap {
+  width: 100%;
+  max-width: 68rem;
+  margin-inline: auto;
+  padding-inline: 1.25rem;
+}
+
+.skip-link {
+  position: absolute;
+  left: 1.25rem;
+  top: -4rem;
+  z-index: 2;
+  padding: 0.5rem 1rem;
+  background: var(--ink);
+  color: var(--ground);
+}
+
+.skip-link:focus {
+  top: 0.5rem;
+}
+
+/* Navigation */
+.site-nav ul {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 0.875rem;
+  padding-block: 0.5rem;
+}
+
+.site-nav a {
+  display: inline-block;
+  padding-block: 0.5rem;
+  color: var(--ink);
+  font-size: 0.875rem;
+  text-decoration: none;
+}
+
+.site-nav a:hover {
+  text-decoration: underline;
+}
+
+/* Hero */
+.hero {
+  position: relative;
+  overflow: hidden;
+  padding-block: 8rem 6rem;
+  background: var(--hero);
+}
+
+.hero-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.hero-text {
+  position: relative;
+  max-width: 31rem;
+}
+
+.hero-text h1 {
+  font-size: clamp(2.375rem, 1.5rem + 4.4vw, 4.5rem);
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+}
+
+.hero-text p {
+  margin-top: 1.25rem;
+  font-size: 1.125rem;
+  line-height: 1.55;
+}
+
+.hero-note {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1.25rem;
+  padding-block: 1rem;
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+.hero-note button {
+  min-height: 2.5rem;
+  padding: 0.25rem 0.875rem;
+  border: 2px solid var(--link);
+  border-radius: 0;
+  background: transparent;
+  color: var(--link);
+  font: inherit;
+  cursor: pointer;
+}
+
+.hero-note button:hover {
+  background: var(--link);
+  color: var(--ground);
+}
+
+/* Content */
+.intro {
+  max-width: 44rem;
+  padding-block: 3rem 4rem;
+  font-size: 1.25rem;
+  line-height: 1.6;
+}
+
+.section {
+  display: grid;
+  gap: 2rem;
+  padding-block: 1.5rem 4rem;
+  border-top: 0.25rem solid var(--rule);
+}
+
+.section h2 {
+  font-size: 1.5rem;
+}
+
+.entries {
+  display: grid;
+  gap: 2.5rem;
+  max-width: 40rem;
+}
+
+.entries h3 {
+  font-size: 1.125rem;
+}
+
+.entries p {
+  margin-top: 0.75rem;
+}
+
+.entries .meta {
+  margin-top: 0.25rem;
+}
+
+.entries .tools {
+  margin-top: 0.5rem;
+}
+
+.entries .tools + p {
+  margin-top: 1.5rem;
+}
+
+.meta,
+.tools {
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+.facts {
+  display: grid;
+  gap: 1.25rem;
+  max-width: 40rem;
+}
+
+.facts dt {
+  font-weight: 700;
+}
+
+@media (min-width: 48rem) {
+  .wrap {
+    padding-inline: 2.5rem;
+  }
+
+  .site-nav ul {
+    column-gap: 1.5rem;
+  }
+
+  .site-nav a {
+    font-size: 0.9375rem;
+  }
+
+  .section {
+    grid-template-columns: 12rem minmax(0, 1fr);
+    padding-block: 2rem 5rem;
+  }
+
+  .facts > div {
+    display: grid;
+    grid-template-columns: 8rem minmax(0, 1fr);
+    gap: 1rem;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}

@@ -1,11 +1,167 @@
 <!DOCTYPE html>
-<html lang="it">
+<html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>La mia pagina</title>
+  <title>Alessandro Bruseghini, AI Researcher</title>
+  <meta name="description" content="Alessandro Bruseghini is an AI researcher at Humanitas University, working on generative models for medicine. Experience, projects and background.">
+  <meta name="color-scheme" content="light dark">
+  <link rel="canonical" href="https://alessandrobruseghini.github.io/">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://alessandrobruseghini.github.io/">
+  <meta property="og:title" content="Alessandro Bruseghini, AI Researcher">
+  <meta property="og:description" content="Generative AI for medicine at Humanitas University. Experience, projects and background.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/b612-700.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/tiling.js" defer></script>
 </head>
 <body>
-  <h1>Ciao!</h1>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header>
+    <nav class="site-nav wrap" aria-label="Main">
+      <ul>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#education">Education</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main">
+    <!-- The tiles are drawn by js/tiling.js, which keeps the area behind .hero-text empty -->
+    <div class="hero" data-tiling>
+      <canvas class="hero-canvas" aria-hidden="true"></canvas>
+      <div class="wrap">
+        <div class="hero-text">
+          <h1>Alessandro Bruseghini</h1>
+          <p>AI researcher at Humanitas University. I work on generative models for medicine, from the first look at the data to the software people use.</p>
+        </div>
+      </div>
+    </div>
+    <div class="hero-note wrap" hidden>
+      <p>Your browser just solved this pattern with <a href="#wave-function-collapse">wave function collapse</a>, one of my projects.</p>
+      <button type="button" data-regenerate>Solve a new one</button>
+    </div>
+
+    <div class="wrap">
+      <p class="intro">I trained as an aeronautical engineer at Politecnico di Milano, where I wrote C++ code that simulates ice growing on wings. Flight simulator graphics came next, then two years at PwC Italia building AI applications and automations. Since December 2024 I have been doing research on generative AI in the medical field.</p>
+
+      <section class="section" id="experience" aria-labelledby="experience-title">
+        <h2 id="experience-title">Experience</h2>
+        <ol class="entries">
+          <li>
+            <h3>Data Science and AI Researcher</h3>
+            <p class="meta">Humanitas University, <time datetime="2024-12">December 2024</time> to now</p>
+            <p>I develop generative AI models for the medical field. That covers the preliminary data analysis, the modelling, and the evaluation of the synthetic data the models produce. I also build the backend and frontend that let other people use them.</p>
+            <p class="tools">PyTorch, scikit-learn, Polars, FastAPI, Streamlit, Nuitka</p>
+          </li>
+          <li>
+            <h3>Junior Software Engineer</h3>
+            <p class="meta">PwC Italia, <time datetime="2022-10">October 2022</time> to <time datetime="2024-12">December 2024</time></p>
+            <p>As an AI engineer I built internal applications on top of generative models: chatbots that answer questions about a user's documents, and tools that turn audio and video into transcripts and minutes. I also trained convolutional networks for image classification and GANs for image generation.</p>
+            <p class="tools">Python, PyTorch, scikit-learn, FastAPI, OpenAI, Whisper, Vertex AI, LangChain</p>
+            <p>As an RPA developer I automated repetitive manual processes with UiPath, and wrote the Python code behind them to handle large amounts of data.</p>
+            <p class="tools">UiPath, Python, NumPy, Pandas, Matplotlib, seaborn, FastAPI, Celery</p>
+          </li>
+          <li>
+            <h3>Junior Software Engineer</h3>
+            <p class="meta">Alten Italia, <time datetime="2022-03">March 2022</time> to <time datetime="2022-10">October 2022</time></p>
+            <p>Consultant at Leonardo Velivoli in Turin. I developed the graphics of a flight simulator for pilot training, and the code that moves them and connects them to external systems.</p>
+            <p class="tools">C++, Python</p>
+          </li>
+        </ol>
+      </section>
+
+      <section class="section" id="projects" aria-labelledby="projects-title">
+        <h2 id="projects-title">Projects</h2>
+        <ul class="entries">
+          <li>
+            <h3><a href="https://github.com/AlessandroBruseghini/Gans">Generative adversarial networks</a></h3>
+            <p>The notebooks I used to learn GANs by writing them. They start from a basic model on MNIST and go on to convolutional, Wasserstein, conditional and controllable versions, then to evaluation with FID. There is some neural style transfer too.</p>
+            <p class="tools">Python, PyTorch</p>
+          </li>
+          <li id="wave-function-collapse">
+            <h3><a href="https://github.com/AlessandroBruseghini/wave_collapse_funtion">Wave function collapse</a></h3>
+            <p>An algorithm that fills a grid with tiles whose edges must match, always choosing next the cell with the fewest options left. The original is in Python; the pattern at the top of this page is a JavaScript version with the same five tiles.</p>
+            <p class="tools">Python, NumPy, Pillow</p>
+          </li>
+          <li>
+            <h3><a href="https://github.com/AlessandroBruseghini/ML_gym">ML gym</a></h3>
+            <p>Where I practise on classic tabular datasets such as Titanic and California housing: distributions, correlations, transformations and outliers.</p>
+            <p class="tools">Python, Polars, scikit-learn, seaborn</p>
+          </li>
+          <li>
+            <h3><a href="https://alessandrobruseghini.github.io/Islanda2026/">Iceland 2026</a></h3>
+            <p>A diary of nine days around Iceland, with a route map and a page for each day. The text is in Italian.</p>
+            <p class="tools">HTML, CSS, JavaScript</p>
+          </li>
+        </ul>
+      </section>
+
+      <section class="section" id="education" aria-labelledby="education-title">
+        <h2 id="education-title">Education</h2>
+        <ol class="entries">
+          <li>
+            <h3>MSc in Aeronautical Engineering, Aerodynamics</h3>
+            <p class="meta">Politecnico di Milano, <time datetime="2022-04">April 2022</time></p>
+            <p>For my thesis I wrote C++ code that simulates ice growth on wings and airfoils, then ran a series of simulations, including CFD and particle tracking, to validate it.</p>
+          </li>
+          <li>
+            <h3>BSc in Aerospace Engineering</h3>
+            <p class="meta">Politecnico di Milano</p>
+            <p>Thesis on combustion instability in liquid-propellant rocket engines. Final project on optimising the orbit change of a satellite around Earth.</p>
+          </li>
+        </ol>
+      </section>
+
+      <section class="section" id="skills" aria-labelledby="skills-title">
+        <h2 id="skills-title">Skills</h2>
+        <dl class="facts">
+          <div>
+            <dt>AI and data</dt>
+            <dd>PyTorch, scikit-learn, Polars, Pandas, NumPy, LangChain, OpenAI, Whisper, Vertex AI</dd>
+          </div>
+          <div>
+            <dt>Software</dt>
+            <dd>Python, C++, FastAPI, Streamlit, Celery, Nuitka, UiPath</dd>
+          </div>
+          <div>
+            <dt>Simulation</dt>
+            <dd>MATLAB, Simulink, OpenFOAM, SU2, Ansys, Abaqus, Gmsh, ParaView</dd>
+          </div>
+          <div>
+            <dt>CAD</dt>
+            <dd>AutoCAD, Solid Edge, SolidWorks, Inventor</dd>
+          </div>
+          <div>
+            <dt>Languages</dt>
+            <dd>Italian, English (B2, TOEIC 845/990), German (A2+)</dd>
+          </div>
+        </dl>
+      </section>
+
+      <section class="section" id="contact" aria-labelledby="contact-title">
+        <h2 id="contact-title">Contact</h2>
+        <dl class="facts">
+          <div>
+            <dt>Email</dt>
+            <dd><a href="mailto:bruseghinialessandro@gmail.com">bruseghinialessandro@gmail.com</a></dd>
+          </div>
+          <div>
+            <dt>LinkedIn</dt>
+            <dd><a href="https://www.linkedin.com/in/alessandro-bruseghini">alessandro-bruseghini</a></dd>
+          </div>
+          <div>
+            <dt>GitHub</dt>
+            <dd><a href="https://github.com/AlessandroBruseghini">AlessandroBruseghini</a></dd>
+          </div>
+        </dl>
+      </section>
+    </div>
+  </main>
 </body>
 </html>
